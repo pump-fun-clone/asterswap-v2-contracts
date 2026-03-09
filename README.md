@@ -1,66 +1,40 @@
-## Foundry
+# AsterSwap V2 Contracts
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Uniswap V2 core + periphery contracts, migrated to **Solidity 0.8.20** and **Foundry** for the AsterSwap DEX on Aster L1.
 
-Foundry consists of:
+## What's Here
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+| Contract | Description |
+|---|---|
+| `UniswapV2Factory` | Deploys new pairs via CREATE2 |
+| `UniswapV2Pair` | AMM pair — swap, mint, burn, skim, sync |
+| `UniswapV2ERC20` | LP token (ERC20 + EIP-2612 permit) |
+| `UniswapV2Router01` | Router: add/remove liquidity, swap |
+| `UniswapV2Router02` | Router v2: fee-on-transfer token support |
+| `UniswapV2Migrator` | V1 → V2 migration helper |
 
-## Documentation
+## Setup
 
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```bash
+forge install
+forge build
+forge test
 ```
 
-### Test
+## Migration Notes (from original Uniswap V2)
 
-```shell
-$ forge test
-```
+- All contracts upgraded from Solidity 0.5.16/0.6.6 → **0.8.20**
+- Replaced `uint(-1)` with `type(uint256).max`
+- Removed `public` visibility from constructors
+- Intentional overflows wrapped in `unchecked {}` (price accumulators, timestamp)
+- `IUniswapV2Pair` now extends `IUniswapV2ERC20` (removes duplicate event declarations)
+- `chainid` opcode → `block.chainid`
+- SafeMath removed (native 0.8 overflow protection)
+- Local copies of `solidity-lib` helpers (FullMath, FixedPoint, TransferHelper, etc.) fixed for 0.8
 
-### Format
+## TODO for AsterSwap
 
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+- [ ] Update `INIT_CODE_HASH` in `UniswapV2Library.sol` after deployment
+- [ ] Set Aster L1 chain ID in deployment scripts
+- [ ] Deploy WETH equivalent (Wrapped ASTER) contract
+- [ ] Add deployment scripts for Aster L1
