@@ -22,7 +22,7 @@ library UniswapV2Library {
                 hex'ff',
                 factory,
                 keccak256(abi.encodePacked(token0, token1)),
-                hex'96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f' // init code hash
+                hex'268ceaa700b22de326216bee115bd7c41359d8af5bbd6d3d61914722f54d0c85' // init code hash (0.8.20 AsterSwap V2)
             )))));
     }
 

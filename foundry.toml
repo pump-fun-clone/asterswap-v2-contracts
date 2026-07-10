@@ -12,3 +12,9 @@ remappings = [
   "@uniswap/lib/contracts/libraries/=src/lib/",
   "forge-std/=lib/forge-std/src/",
 ]
+
+[rpc_endpoints]
+robinhood_testnet = "https://rpc.testnet.chain.robinhood.com"
+
+[etherscan]
+robinhood_testnet = { key = "empty", url = "https://explorer.testnet.chain.robinhood.com/api" }
